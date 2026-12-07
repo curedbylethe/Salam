@@ -260,7 +260,7 @@ one is cut out of the string so that its code is highlighted as code."
    (cons (concat "\\.\\(" (regexp-opt salam-builtin-methods) "\\)\\>") '(1 font-lock-builtin-face))
    (cons (concat "\\(" salam--ident "\\)\\s-*(") '(1 font-lock-function-name-face))
    (cons "#\\(?:[0-9A-Fa-f]\\{8\\}\\|[0-9A-Fa-f]\\{6\\}\\|[0-9A-Fa-f]\\{3,4\\}\\)\\>" 'font-lock-constant-face)
-   (cons (concat "\\<" salam--digit "[0-9٠-٩۰-۹_]*\\(?:\\." salam--digit "[0-9٠-٩۰-۹_]*\\)?\\(?:vmin\\|vmax\\|turn\\|rem\\|deg\\|rad\\|px\\|em\\|vw\\|vh\\|fr\\|ms\\|s\\)\\>") 'font-lock-constant-face)
+   (cons (concat "\\<" salam--digit "[0-9٠-٩۰-۹_]*\\(?:\\." salam--digit "[0-9٠-٩۰-۹_]*\\)?\\(?:vmin\\|vmax\\|turn\\|rem\\|deg\\|rad\\|dvw\\|dvh\\|svw\\|svh\\|lvw\\|lvh\\|px\\|em\\|vw\\|vh\\|fr\\|ms\\|s\\)\\>") 'font-lock-constant-face)
    (cons (concat "\\<" salam--digit "[0-9٠-٩۰-۹_]*\\(?:\\." salam--digit "[0-9٠-٩۰-۹_]*\\)?[%٪]\\(?:[[:space:],)}]\\|$\\)") 'font-lock-constant-face)
    (cons (concat "\\<" salam--digit "[" "0-9٠-٩۰-۹" "_]*\\(\\." salam--digit "[0-9٠-٩۰-۹_]*\\)?\\(?:[eE][+-]?" salam--digit "+\\)?f?\\>")
          'font-lock-constant-face)

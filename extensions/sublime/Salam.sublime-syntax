@@ -151,7 +151,7 @@ contexts:
   numbers:
     - match: '#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3,4}){{nba}}'
       scope: constant.other.color.salam
-    - match: '{{nbb}}{{d}}[{{dc}}]*(?:\.{{d}}[{{dc}}]*)?(?:vmin|vmax|turn|rem|deg|rad|px|em|vw|vh|fr|ms|s){{nba}}'
+    - match: '{{nbb}}{{d}}[{{dc}}]*(?:\.{{d}}[{{dc}}]*)?(?:vmin|vmax|turn|rem|deg|rad|dvw|dvh|svw|svh|lvw|lvh|px|em|vw|vh|fr|ms|s){{nba}}'
       scope: constant.numeric.dimension.salam
     - match: '{{nbb}}{{d}}[{{dc}}]*(?:\.{{d}}[{{dc}}]*)?[%\x{066A}](?=[\s,)\]}\x{060C}]|$)'
       scope: constant.numeric.percent.salam

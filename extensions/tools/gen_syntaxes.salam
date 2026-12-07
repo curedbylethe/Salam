@@ -35,7 +35,10 @@ EL_DIGIT := "0-9٠-٩۰-۹"
 VIM_ISKEYWORD := "@,48-57,_,192-255"
 
 STYLE_PROPS_SRC := "tools/salam/style-properties.tsv"
-UNIT_WORDS := ["px", "em", "rem", "vw", "vh", "vmin", "vmax", "fr", "ms", "s", "deg", "rad", "turn"]
+UNIT_WORDS := [
+    "px", "em", "rem", "vw", "vh", "vmin", "vmax", "fr", "ms", "s", "deg", "rad", "turn", "dvw",
+    "dvh", "svw", "svh", "lvw", "lvh"
+]
 
 TK_FUNC := 10
 TK_RET := 11
@@ -2749,7 +2752,7 @@ func check_units():
     end
     from := at + str.Len(key)
     close := str.IndexFrom(text, "]", from)
-    got := str.Split(str.Replace(str.Substr(text, from, close - from), "\"", ""), ", ")
+    got := parse_strings(str.Substr(text, from, close - from))
     mut ok := got.Len() == len(UNIT_WORDS)
     if ok:
         repeat got.Len() in i:
