@@ -8,6 +8,7 @@ numbers written with ASCII, Persian or Arabic-Indic digits.
 | Editor             | Directory                                 | What you get                                                                                                                                                   |
 | ------------------ | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Visual Studio Code | [`vscode/`](vscode)                       | Highlighting, snippets, language server, debugger, run and build with a per-project platform, block chain in the status bar, `salam init` for new projects     |
+| Zed | [`zed/`](zed) | Highlighting, outline, brackets, indentation and language server |
 | Vim / Neovim       | [`vim/`](vim)                             | Highlighting, indent, snippets, formatting, diagnostics, run, build, check and `salam init`, per-project platform, block chain for the statusline or winbar    |
 | Emacs              | [`emacs/`](emacs)                         | Highlighting, indent, imenu, snippets, formatting, flycheck, language server, run, build and `salam init`, per-project platform, block chain in the mode line  |
 | Sublime Text       | [`sublime/`](sublime)                     | Highlighting, indent, snippets, completions, formatting, build tools with `build --platform=...`, palette commands, block chain and platform in the status bar |

@@ -65,6 +65,14 @@ The same can be set on the command line: `salam lsp --stdlib-path=DIR --messages
 Install the Salam extension (`extensions/vscode`). It starts the server by
 itself; `Salam: Restart Language Server` restarts it after a compiler update.
 
+### Zed
+
+Install the [Salam Zed extension](../extensions/zed/README.md) as a dev
+extension once its grammar pin is available. The adapter finds `salam` on
+the worktree's PATH and launches `salam lsp` with that worktree's shell
+environment. The extension requires a separately installed compiler and
+is tested with v0.7.5.
+
 ### Neovim
 
 The plugin in `extensions/vim` starts the server for `salam` buffers:

@@ -152,7 +152,17 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/ts/ts.gz" https://github.com/tree-sitter/tree-sitter/releases/download/v0.24.7/tree-sitter-linux-x64.gz
           gunzip -f "$RUNNER_TEMP/ts/ts.gz"
           chmod +x "$RUNNER_TEMP/ts/ts"
-          TREE_SITTER="$RUNNER_TEMP/ts/ts" sh extensions/tree-sitter-salam/build.sh --sweep
+          TREE_SITTER="$RUNNER_TEMP/ts/ts" sh extensions/tree-sitter-salam/build.sh
+
+      - name: Validate Zed queries and build the extension
+        run: |
+          set -eu
+          TREE_SITTER="$RUNNER_TEMP/ts/ts" python3 extensions/zed/tests/check-queries.py
+          rustup toolchain install 1.98.1 --profile minimal --target wasm32-wasip2
+          cargo +1.98.1 build --manifest-path extensions/zed/Cargo.toml --release --locked --target wasm32-wasip2
+
+      - name: Sweep the tree-sitter grammar over Salam sources
+        run: TREE_SITTER="$RUNNER_TEMP/ts/ts" sh extensions/tree-sitter-salam/build.sh --sweep
 
       - name: Cache the IntelliJ IDEA build the plugin compiles against
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
