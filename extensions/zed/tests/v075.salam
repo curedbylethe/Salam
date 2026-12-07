@@ -1,0 +1,29 @@
+// v0.7.5: tuple and struct destructuring, and bilingual builtin types.
+type Distance = i128
+func afterAlias(a: u128):
+    mut x, y := pair()
+    Point { left, right } := point()
+    println "distance"
+end
+
+type Weight: float
+    func value: float:
+        ret this as float
+    end
+end
+
+تابع نمونه(عدد: صحیح۱۲۸, شمار: طبیعی۱۲۸):
+    سرچاپ "سلام"
+پایان
+
+component Badge(label: str):
+    paragraph:
+        content = label
+    end
+end
+
+page:
+    box:
+        color = #3366aa
+    end
+end

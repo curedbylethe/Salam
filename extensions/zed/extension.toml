@@ -1,15 +1,15 @@
 id = "salam"
 name = "Salam"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Parsa (curedbylethe)"]
 description = "Salam language support: tree-sitter grammar, syntax highlighting, and the compiler's built-in language server."
-repository = "https://github.com/curedbylethe/zed-salam"
+repository = "https://github.com/SalamLang/Salam"
 
-[grammars.salam]
-repository = "https://github.com/curedbylethe/zed-salam"
-rev = "872726022372c218ac2a27b7d95cc902bd51d00a"
-path = "grammar"
+# Waiting for SalamLang/Salam#4792 and the first official v0.7.5 snapshot.
+# [grammars.salam]
+# repository = "https://github.com/SalamLang/Salam"
+# rev = "<verified immutable zed-grammar commit>"
 
 [language_servers.salam]
 name = "Salam LSP"

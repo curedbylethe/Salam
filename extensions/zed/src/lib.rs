@@ -15,7 +15,7 @@ impl zed::Extension for SalamExtension {
         worktree: &Worktree,
     ) -> Result<zed::Command> {
         let command = worktree.which("salam").ok_or_else(|| {
-            "`salam` was not found on your PATH. Install the Salam compiler (0.5.9 or newer) \
+            "`salam` was not found on your PATH. Install the Salam compiler (tested with v0.7.5) \
              and make sure `salam --version` works in a terminal, then restart Zed."
                 .to_string()
         })?;

@@ -1,77 +1,59 @@
-# Zed — Salam
+# Salam for Zed
 
-[Salam](https://github.com/SalamLang/Salam) support for the [Zed](https://zed.dev) editor:
-Tree-sitter syntax highlighting for English and Persian source, plus the compiler's
-built-in language server (`salam lsp`) for diagnostics, completion, hover, navigation,
-rename and formatting.
+Salam support includes English and Persian syntax highlighting, outline, bracket
+matching, comments, indentation, and the compiler's built-in language server.
+This extension is tested with Salam v0.7.5. Zed runs `salam lsp` using the
+compiler and shell environment it finds in the worktree.
 
-## Requirements
+## Install from source
 
-- Salam **0.5.9 or newer** installed and on your `PATH` (`salam --version` must work
-  from a terminal — including from a GUI-launched Zed, which inherits the login shell
-  environment on macOS/Linux).
-- Zed 1.x.
+1. Install the [Salam compiler](https://github.com/SalamLang/Salam/releases) on
+   the machine where the Zed worktree runs. Make sure `salam version` works from
+   its shell. Restart Zed after updating PATH if the compiler is missing.
+2. Install Rust with the `wasm32-wasip2` target. Zed uses Cargo to build the dev
+   extension and its WASI SDK to build the grammar.
+3. Once the official grammar pin is active in `extension.toml`, open Zed's
+   Extensions view. Select **Install Dev Extension**, then select this directory.
+4. Open a `.salam` file. Zed should select Salam and start the language server.
 
-## Features
+The official grammar pin is pending the first v0.7.5 snapshot from
+[SalamLang/Salam#4792](https://github.com/SalamLang/Salam/pull/4792). To test
+locally in the meantime, copy this directory and generate the parser from the
+v0.7.5 canonical grammar with CLI 0.24.7. Commit the standalone grammar directory
+to a local Git repository. The commit must include `grammar.js`,
+`tree-sitter.json`, `keywords.json`, `src/parser.c`, `src/scanner.c`,
+`src/keywords.h`, and the generated headers. In the copy, enable
+`[grammars.salam]` and set `repository` to its absolute `file://` URL and
+`rev` to the local commit SHA. Install that copy as the dev extension.
 
-- Syntax highlighting for both keyword languages (English and فارسی), including
-  built-in types, keywords, operators, layout DSL tags and attributes.
-- Bracket matching and rainbow brackets.
-- Code outline for functions, structs, interfaces, enums, type aliases, components,
-  fields, enum members and top-level constants.
-- Comment toggling (`//` and `/* */`), auto-closing pairs, block-aware indentation.
-- Language server: errors and warnings as you type, completion, hover, go to
-  definition/type definition, find references, rename, document symbols, folding,
-  semantic highlighting, code actions and formatting.
+See [Salam LSP](../../docs/LSP.md) for server capabilities and configuration.
+This adapter passes the documented default server invocation. It does not expose
+compiler command-line flags or initialization options through Zed settings.
 
-## Install (local development)
+## Update and verify
 
-1. Clone this repository.
-2. In Zed: `zed: extensions` → **Install Dev Extension** → pick the clone's root
-   (the directory containing `extension.toml`).
-3. Open any `.salam` file.
-
-Zed compiles the vendored grammar and the Rust extension on install. If something
-fails, run `zed --foreground` and check `zed: open log`.
-
-## Layout
-
-```
-extension.toml              manifest: grammar + language server
-src/lib.rs                  finds `salam` on PATH, runs `salam lsp`
-languages/salam/config.toml language metadata, comments, indentation, brackets
-languages/salam/*.scm       highlights, brackets, outline
-grammar/                    vendored tree-sitter-salam, with generated src/parser.c
-tests/                      sample .salam file and the query check run by CI
-```
-
-## Why the grammar is vendored
-
-Upstream keeps the grammar at `extensions/tree-sitter-salam` inside the Salam
-monorepo and does not commit the generated `src/parser.c`. Zed compiles
-`src/parser.c` directly and cannot run `tree-sitter generate`, so the grammar is
-vendored here with the generated parser committed. To refresh it:
+Generate highlights from the repository root:
 
 ```sh
-cd grammar
-npx tree-sitter-cli generate     # or: tree-sitter generate
+SALAM_STD="$PWD/std" salam run --backend=vm extensions/tools/gen_syntaxes.salam --timeout=300000
 ```
 
-`grammar.js`, `keywords.json`, `src/scanner.c` and `src/keywords.h` come from
-upstream; `grammar.js` carries one local fix, described in `grammar/UPSTREAM.md`.
-`src/parser.c`, `src/grammar.json`, `src/node-types.json` and `src/tree_sitter/`
-are generated.
-
-Then run the query check:
+Generate and test the canonical parser with Tree-sitter CLI 0.24.7 available on
+PATH. Check Zed queries against both the generated source and the pinned
+standalone grammar snapshot. Use separate Tree-sitter caches if running with
+different grammar revisions.
 
 ```sh
-sh tests/check-queries.sh
+sh extensions/tree-sitter-salam/build.sh
+python3 extensions/zed/tests/check-queries.py
+python3 extensions/zed/tests/check-queries.py /path/to/standalone/grammar
+cargo build --manifest-path extensions/zed/Cargo.toml --release --locked --target wasm32-wasip2
+salam run tools/lsp/test_lsp.salam "$(command -v salam)"
 ```
 
-It parses `tests/sample.salam` and fails if any query in `languages/salam/`
-stops compiling or matching, so a grammar node rename cannot silently drop
-highlighting.
+Keep the immutable official artifact pin and query updates together. Check its
+`PROVENANCE` and parser ABI before updating the extension manifest. Bracket and
+outline queries live here. The shared Salam generator owns the highlights.
 
-## License
-
-MIT. The vendored grammar keeps its upstream MIT license (`grammar/LICENSE`).
+Imported from [curedbylethe/zed-salam at 363329f](https://github.com/curedbylethe/zed-salam/tree/363329f4b3d2672aa9e2e962ff605846dae52a5f).
+See [LICENSE](LICENSE) for the original MIT attribution.
