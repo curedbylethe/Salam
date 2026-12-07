@@ -1,0 +1,6 @@
+target/
+grammars/
+*.wasm
+.DS_Store
+.codegraph/
+.opencode/
